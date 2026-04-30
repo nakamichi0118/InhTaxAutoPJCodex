@@ -186,6 +186,22 @@ class ImportResult(BaseModel):
     total: int
 
 
+@router.post("/clear")
+def clear_logs(
+    confirm: str = Query("", description="Type 'YES_DELETE_ALL' to confirm"),
+    _: bool = Depends(verify_password),
+    store: AnalyticsStore = Depends(get_store),
+) -> dict:
+    """Clear all access_logs (used for re-importing from Railway). DESTRUCTIVE."""
+    if confirm != "YES_DELETE_ALL":
+        raise HTTPException(
+            status_code=400,
+            detail="Pass confirm=YES_DELETE_ALL to actually delete.",
+        )
+    deleted = store.clear_all_logs()
+    return {"deleted": deleted}
+
+
 @router.post("/import")
 def import_logs(
     payload: List[Dict[str, Any]],

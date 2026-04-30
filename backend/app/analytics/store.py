@@ -85,6 +85,14 @@ class AnalyticsStore:
                 )
                 return cursor.lastrowid or 0
 
+    def clear_all_logs(self) -> int:
+        """Delete all access_logs. Returns deleted row count."""
+        with self._lock:
+            with self._connect() as conn:
+                cur = conn.execute("DELETE FROM access_logs")
+                conn.commit()
+                return cur.rowcount or 0
+
     def bulk_insert_logs(self, rows: List[Dict[str, Any]]) -> Dict[str, int]:
         """Bulk insert with deduplication. Single transaction + executemany.
 
