@@ -16,13 +16,8 @@ Private Const DEBUG_LOG_ENABLED As Boolean = True
 ' PDF取込設定の型定義（Typeはモジュール先頭で定義が必要）
 '===============================================================================
 Public Type PdfImportSettings
-    Cancelled As Boolean
-    DocType As String
-    DateFormat As String
-    MinAmount As Long
-    StartDate As String
-    EndDate As String
-End Type
+
+
 
 '===============================================================================
 ' 印刷用ユーティリティ：ボタン行を非表示にして印刷

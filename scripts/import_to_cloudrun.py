@@ -68,7 +68,7 @@ def main() -> int:
             headers={"Content-Type": "application/json"},
         )
         try:
-            with urllib.request.urlopen(req, timeout=120) as res:
+            with urllib.request.urlopen(req, timeout=600) as res:
                 result: dict = json.loads(res.read().decode("utf-8"))
                 inserted_total += result.get("inserted", 0)
                 skipped_total += result.get("skipped", 0)
